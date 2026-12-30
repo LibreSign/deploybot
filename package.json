@@ -2,6 +2,7 @@
   "name": "libresigndeploybot",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Deploy LibreSign",
   "author": "LibreSign <dev@librecode.coop>",
   "license": "ISC",
@@ -13,7 +14,7 @@
   ],
   "scripts": {
     "start": "probot run ./index.js",
-    "test": "jest"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "dependencies": {
     "probot": "^14.3.7"
@@ -24,7 +25,7 @@
     "smee-client": "^5.0.0"
   },
   "engines": {
-    "node": ">= 10.13.0"
+    "node": ">=22"
   },
   "jest": {
     "testEnvironment": "node"

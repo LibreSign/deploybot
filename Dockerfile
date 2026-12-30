@@ -1,7 +1,7 @@
 FROM node:26-slim
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
-RUN npm ci --production
+RUN npm ci --omit=dev
 RUN npm cache clean --force
 ENV NODE_ENV="production"
 COPY . .

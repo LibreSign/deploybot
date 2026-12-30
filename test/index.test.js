@@ -1,11 +1,13 @@
-const nock = require("nock");
+import fs from "node:fs";
+import nock from "nock";
+import { Probot, ProbotOctokit } from "probot";
 // Requiring our app implementation
-const myProbotApp = require("..");
-const { Probot, ProbotOctokit } = require("probot");
+import myProbotApp from "../index.js";
+
+const fixture = (name) =>
+  fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf-8");
 // Requiring our fixtures
-const payload = require("./fixtures/pull_request.opened");
-const fs = require("fs");
-const path = require("path");
+const payload = JSON.parse(fixture("pull_request.opened.json"));
 
 const deployment = {
   ref: "hiimbex-patch-1",
@@ -29,10 +31,7 @@ const deploymentStatus = {
   auto_inactive: true,
 };
 
-const privateKey = fs.readFileSync(
-  path.join(__dirname, "fixtures/mock-cert.pem"),
-  "utf-8"
-);
+const privateKey = fixture("mock-cert.pem");
 
 describe("My Probot app", () => {
   let probot;
