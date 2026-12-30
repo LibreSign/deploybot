@@ -16,12 +16,12 @@
     "test": "jest"
   },
   "dependencies": {
-    "probot": "^11.0.1"
+    "probot": "^14.3.7"
   },
   "devDependencies": {
-    "jest": "^26.6.3",
-    "nock": "^13.0.5",
-    "smee-client": "^1.2.2"
+    "jest": "^30.5.2",
+    "nock": "^15.0.7",
+    "smee-client": "^5.0.0"
   },
   "engines": {
     "node": ">= 10.13.0"
